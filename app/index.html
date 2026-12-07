@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BelezaJá</title>
+<title>Hora Perfeita</title>
 <link rel="icon" href="../icons/bj-32.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icons/bj-180.png">
@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="BelezaJá">
+<meta name="apple-mobile-web-app-title" content="Hora Perfeita">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&family=Poppins:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -268,7 +268,7 @@ aside nav{display:none}aside{flex-direction:row;align-items:center;justify-conte
 #login[hidden]{display:none}.lgout[hidden]{display:none}
 .lgbox{width:100%;max-width:380px;text-align:center;color:#fff}
 .lgic{display:inline-grid;place-items:center;width:84px;height:84px;border-radius:24px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);box-shadow:0 18px 40px rgba(40,10,20,.3)}
-#login h1{font:600 46px/1 Poppins,Jost,sans-serif;letter-spacing:-.02em;margin:22px 0 0;color:#fff}#login h1 span{color:#f1c6b6}
+#login h1{font:600 min(46px,11vw)/1 Poppins,Jost,sans-serif;letter-spacing:-.02em;margin:22px 0 0;color:#fff}#login h1 span{color:#f1c6b6}
 .lgsub{opacity:.85;margin:8px 0 0}.lgmsg{min-height:22px;margin:22px 0 0;font-size:14.5px;color:#ffe3dc}
 .lggo{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:56px;margin-top:10px;border:0;border-radius:16px;background:#fff;color:#3b2a2e;font:600 16.5px Jost,sans-serif;cursor:pointer;box-shadow:0 12px 30px rgba(40,10,20,.28)}
 .lgout{margin-top:14px;background:none;border:0;color:#fff;text-decoration:underline;font:500 14.5px Jost,sans-serif;cursor:pointer;min-height:40px}
@@ -277,7 +277,7 @@ aside nav{display:none}aside{flex-direction:row;align-items:center;justify-conte
 @media(max-width:760px){
 .app{grid-template-columns:1fr}
 aside{height:auto;padding:calc(10px + env(safe-area-inset-top)) 10px 8px;gap:8px;position:sticky;top:0}
-.brand small,#modo{display:none}.brand b{font-size:19px}.mono{width:34px;height:34px;border-radius:10px}.mono svg{width:24px;height:24px}
+.brand small,#modo{display:none}.brand b{font-size:17px;white-space:nowrap}.mono{width:34px;height:34px;border-radius:10px}.mono svg{width:24px;height:24px}
 nav{flex-direction:row;overflow-x:auto;gap:2px;flex:none;margin:0;padding:0}.nsec{display:none}nav a{white-space:nowrap;padding:8px 12px;flex:none}
 .cal{max-height:calc(100vh - 300px)}}
 @media(max-width:560px){.g2:not(.in),.g3,#fm{grid-template-columns:1fr}.payadd{grid-template-columns:1fr 1fr}
@@ -288,7 +288,7 @@ table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-
 <body>
 <div class="app">
 <aside>
- <div class="brand"><span class="mono"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M22 6 C23.6 18 27 21.4 39 23 C27 24.6 23.6 28 22 40 C20.4 28 17 24.6 5 23 C17 21.4 20.4 18 22 6 Z" fill="#8e5a62"/><path d="M38 4 C38.6 8.4 40 9.8 44.4 10.4 C40 11 38.6 12.4 38 16.8 C37.4 12.4 36 11 31.6 10.4 C36 9.8 37.4 8.4 38 4 Z" fill="#c9a07f"/></svg></span><div><b>Beleza<span style="color:#f1c6b6">Já</span></b><small id="bEmp">Agenda e gestão</small></div></div>
+ <div class="brand"><span class="mono"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M22 6 C23.6 18 27 21.4 39 23 C27 24.6 23.6 28 22 40 C20.4 28 17 24.6 5 23 C17 21.4 20.4 18 22 6 Z" fill="#8e5a62"/><path d="M38 4 C38.6 8.4 40 9.8 44.4 10.4 C40 11 38.6 12.4 38 16.8 C37.4 12.4 36 11 31.6 10.4 C36 9.8 37.4 8.4 38 4 Z" fill="#c9a07f"/></svg></span><div><b>Hora<span style="color:#f1c6b6">Perfeita</span></b><small id="bEmp">Agenda e gestão</small></div></div>
  <nav>
   <a href="#agenda">Agenda</a><a href="#cobrancas">Cobranças</a><a href="#comandas">Comandas</a>
   <span class="nsec"></span>
@@ -303,7 +303,7 @@ table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-
 <main id="main"><p class="mut">Carregando a agenda…</p></main>
 </div>
 <div id="login" hidden><div class="lgbox"><span class="lgic"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><path d="M22 6 C23.6 18 27 21.4 39 23 C27 24.6 23.6 28 22 40 C20.4 28 17 24.6 5 23 C17 21.4 20.4 18 22 6 Z" fill="#fff"/><path d="M38 4 C38.6 8.4 40 9.8 44.4 10.4 C40 11 38.6 12.4 38 16.8 C37.4 12.4 36 11 31.6 10.4 C36 9.8 37.4 8.4 38 4 Z" fill="#f1c6b6"/></svg></span>
-<h1>Beleza<span>Já</span></h1><p class="lgsub">Sua agenda e gestão</p><p id="lgMsg" class="lgmsg"></p>
+<h1>Hora<span>Perfeita</span></h1><p class="lgsub">Sua agenda e gestão</p><p id="lgMsg" class="lgmsg"></p>
 <button type="button" id="lgGo" class="lggo"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Entrar com Google</button>
 <button type="button" id="lgOut" class="lgout" hidden>Entrar com outra conta</button></div></div>
 <nav class="tabbar" aria-label="Atalhos">
@@ -496,7 +496,7 @@ function openPedidos(){if(!pedOn){ouvirPedidos();toast('Carregando pedidos…');
 /* horários ocupados para a página das clientes (sem nomes, só intervalos) */
 let pbT=0,lastBusy='';
 function pubSoon(c){if(!FD)return;if(c==='servicos'){clearTimeout(psT);psT=setTimeout(pubSrv,2500);return}if(c!=='agendamentos')return;clearTimeout(pbT);pbT=setTimeout(pubBusy,2500)}
-/* serviços da página das clientes = serviços do BelezaJá (categorias Sobrancelhas, Maquiagem e Cursos) */
+/* serviços da página das clientes = serviços do Hora Perfeita (categorias Sobrancelhas, Maquiagem e Cursos) */
 let psT=0,lastSrv='';const CATS_PAG=['Sobrancelhas','Maquiagem','Cursos'];const catPag=c=>{c=String(c||'').trim().toLowerCase();return /^curso/.test(c)?'Cursos':/^sobrancelha/.test(c)?'Sobrancelhas':/^(maquiag|make)/.test(c)?'Maquiagem':''};
 function pubSrv(){if(!FD||!USER)return;const l=arr('servicos').filter(s=>s.online!==false&&s.ativo!==false&&catPag(s.cat)&&String(s.nome||'').trim())
  .sort((x,y)=>CATS_PAG.indexOf(catPag(x.cat))-CATS_PAG.indexOf(catPag(y.cat))||(+x.preco||0)-(+y.preco||0)||String(x.nome).localeCompare(String(y.nome)))
@@ -512,16 +512,16 @@ async function avCfg(){let a=CFG.avisos;if(a&&a.pub&&a.priv)return a;
 const avisoAqui=()=>{try{return 'Notification' in window&&Notification.permission==='granted'&&localStorage.getItem('bjAviso')==='1'}catch(e){return false}};
 const avisoDispensado=()=>{try{return localStorage.getItem('bjAvisoX')==='1'}catch(e){return false}};
 async function ativarAvisos(){
- if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))return toast(/iPhone|iPad/.test(navigator.userAgent)?'No iPhone, os avisos funcionam pelo BelezaJá instalado na tela de início (Safari → Compartilhar → Adicionar à Tela de Início).':'Este navegador não aceita avisos. Use o app instalado no celular.');
+ if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))return toast(/iPhone|iPad/.test(navigator.userAgent)?'No iPhone, os avisos funcionam pelo Hora Perfeita instalado na tela de início (Safari → Compartilhar → Adicionar à Tela de Início).':'Este navegador não aceita avisos. Use o app instalado no celular.');
  if(!FD||!USER)return toast('Entre com sua conta primeiro');
- try{const p=await Notification.requestPermission();if(p!=='granted')return toast('Os avisos ficaram bloqueados. Libere as notificações do BelezaJá nos ajustes do celular e tente de novo.');
+ try{const p=await Notification.requestPermission();if(p!=='granted')return toast('Os avisos ficaram bloqueados. Libere as notificações do Hora Perfeita nos ajustes do celular e tente de novo.');
   toast('Ativando os avisos…');const a=await avCfg();const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
   if(sub){const k=sub.options&&sub.options.applicationServerKey;if(k&&b64u(k)!==a.pub){await sub.unsubscribe();sub=null}}
   if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:ub64(a.pub)});
   const sj=sub.toJSON(),key=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(sj.endpoint))).slice(0,16);
   await F.setDoc(F.doc(FD,'dados','avisos'),{subs:{[key]:{endpoint:sj.endpoint,keys:sj.keys,ap:navigator.userAgent.slice(0,90),em:Date.now()}}},{merge:true});
   try{localStorage.setItem('bjAviso','1')}catch(e){}
-  reg.showNotification('BelezaJá',{body:'Pronto! Você vai receber um aviso 30 minutos antes de cada atendimento e quando chegar agendamento pela página.',icon:'../icons/bj-192.png',tag:'bj-teste'}).catch(()=>{});
+  reg.showNotification('Hora Perfeita',{body:'Pronto! Você vai receber um aviso 30 minutos antes de cada atendimento e quando chegar agendamento pela página.',icon:'../icons/bj-192.png',tag:'bj-teste'}).catch(()=>{});
   toast('Avisos ativados neste aparelho 💕');render()}
  catch(e){console.warn(e);toast('Não consegui ativar os avisos: '+(e&&e.message||e))}}
 function pubBusy(){if(!FD||!USER)return;const t=today(),o={};
@@ -735,7 +735,7 @@ V.ajustes=()=>{const c=CFG;return`<div class="head"><div><h1>Configurações</h1
  <h2 style="margin-top:14px">Financeiro</h2><div class="g3">${fld('Taxa cartão de crédito (%)',`<input type="number" step="0.01" min="0" id="c_taxaCred" value="${esc(c.taxaCred)}">`)}${fld('Taxa cartão de débito (%)',`<input type="number" step="0.01" min="0" id="c_taxaDeb" value="${esc(c.taxaDeb)}">`)}${fld('Cliente sumida após (dias)',`<input type="number" min="1" id="c_sumido" value="${esc(c.sumido)}">`)}</div>
  <h2 style="margin-top:14px">Baixa dos atendimentos</h2><label class="chk"><input type="checkbox" id="c_autoBaixa"${c.autoBaixa!==false?' checked':''}> <span>Dar baixa sozinho: quando o horário passa, o atendimento vira <b>Finalizado</b>. Faltas e atrasos você marca no atendimento.</span></label>
  <div class="mfoot"><span></span><button class="pri">Salvar ajustes</button></div></form>
- <div class="card"><h2>Avisos no celular</h2><p class="mut">Receba uma notificação <b>30 minutos antes</b> de cada atendimento e quando chegar <b>agendamento pela página</b>, com o nome da cliente e o horário. Ative em cada aparelho onde quer receber. No iPhone, ative pelo BelezaJá instalado na tela de início.</p>${avisoAqui()?'<p><b>✅ Avisos ativados neste aparelho.</b></p>':''}<div class="mfoot"><span></span><button type="button" class="pri" data-act="avisos">${avisoAqui()?'Ativar de novo neste aparelho':'Ativar avisos neste aparelho'}</button></div></div>
+ <div class="card"><h2>Avisos no celular</h2><p class="mut">Receba uma notificação <b>30 minutos antes</b> de cada atendimento e quando chegar <b>agendamento pela página</b>, com o nome da cliente e o horário. Ative em cada aparelho onde quer receber. No iPhone, ative pelo Hora Perfeita instalado na tela de início.</p>${avisoAqui()?'<p><b>✅ Avisos ativados neste aparelho.</b></p>':''}<div class="mfoot"><span></span><button type="button" class="pri" data-act="avisos">${avisoAqui()?'Ativar de novo neste aparelho':'Ativar avisos neste aparelho'}</button></div></div>
  <div class="card"><h2>Sua conta</h2><p class="mut">${USER?`Conectada como <b>${esc(USER.email)}</b>.`:'Modo local (sem login).'}</p><div class="mfoot"><span></span>${USER?'<button data-act="sair">Sair desta conta</button>':''}</div></div>
  <div class="card"><h2>Backup</h2><p class="mut">Copie todos os dados (clientes, agenda, serviços, despesas…) para guardar num arquivo, ou restaure um backup.</p><div class="mfoot"><button data-act="bkcopy">Copiar backup</button><button data-act="bkrest">Restaurar backup</button></div></div>`};
 
@@ -1158,7 +1158,7 @@ V.ajuda=()=>{const fq=[
  ['Como funcionam os pacotes?','Crie o pacote em Serviços & Pacotes, venda pela comanda (botão Vender) e, a cada sessão feita, abra a ficha da cliente e toque em "Usar 1".'],
  ['Como mando mensagem pronta?','No agendamento, na ficha da cliente ou nas listas de Clientes, escolha a mensagem e toque em WhatsApp. O nome, o dia e o horário entram sozinhos.'],
  ['Como trago minhas clientes do MinhaAgenda?','No MinhaAgenda, vá em Clientes, toque em Exportar e salve o arquivo. Aqui, em Clientes, toque em Importar e escolha o arquivo.'],
- ['Meus dados ficam salvos?','Sim, na nuvem, e aparecem em qualquer aparelho onde você abrir o BelezaJá. Em Configurações você também pode copiar um backup.']];
+ ['Meus dados ficam salvos?','Sim, na nuvem, e aparecem em qualquer aparelho onde você abrir o Hora Perfeita. Em Configurações você também pode copiar um backup.']];
  return`<div class="head"><div><h1>Ajuda</h1><p class="mut">Respostas rápidas para o dia a dia.</p></div></div>
  <div class="faq">${fq.map(([q,a])=>`<details class="card"><summary>${q}</summary><p class="mut" style="margin-top:8px">${a}</p></details>`).join('')}</div>`};
 

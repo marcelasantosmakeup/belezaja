@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hora Perfeita · Agenda online para profissionais da beleza</title>
+<meta name="description" content="A agenda online feita por uma maquiadora para profissionais da beleza: sua cliente vê seus horários livres, marca e paga o sinal sozinha.">
+<meta name="theme-color" content="#8e5a62">
+<meta property="og:title" content="Hora Perfeita">
+<meta property="og:description" content="Agenda online para profissionais da beleza. Sua cliente marca e paga o sinal sozinha.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6f5;--ink:#3b2a2e;--mut:#7a5f65;--rosa:#8e5a62;--vinho:#6f4249;--blush:#f4e4e2;--pink:#f1c6b6;--ouro:#c9a07f;--linha:#ecdcda}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#4a2c31;font:16px/1.55 Poppins,Arial,sans-serif;color:var(--ink)}
+a{color:inherit}
+.wrap{width:min(100%,520px);margin:0 auto;min-height:100svh;background:var(--bg)}
+.topo{background:var(--rosa);color:#fff;text-align:center;padding:44px 24px 40px;border-radius:0 0 36px 36px}
+.marca{width:84px;height:84px;margin:0 auto 18px;border-radius:24px;background:#fff;display:grid;place-items:center}
+.nome{margin:0;font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.nome span,.dest{color:var(--pink)}
+.sub{margin:12px auto 0;max-width:340px;font-size:17px;line-height:1.45}
+.selo{display:inline-block;margin-top:18px;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,.16);font-size:13px;font-weight:500}
+.links{padding:24px 18px 8px;display:flex;flex-direction:column;gap:12px}
+.lk{display:flex;align-items:center;gap:14px;min-height:72px;padding:14px 18px;border-radius:20px;background:#fff;border:1px solid var(--linha);text-decoration:none}
+.lk b{display:block;font-size:16px;font-weight:600;color:var(--vinho)}
+.lk small{display:block;font-size:13px;color:var(--mut);line-height:1.35}
+.lk .ic{flex:none;width:44px;height:44px;border-radius:14px;background:var(--blush);display:grid;place-items:center;color:var(--rosa)}
+.lk .seta{margin-left:auto;color:var(--rosa);font-size:22px}
+.lk.pri{background:var(--vinho);border-color:var(--vinho)}
+.lk.pri b{color:#fff}.lk.pri small{color:var(--pink)}.lk.pri .ic{background:rgba(255,255,255,.14);color:#fff}.lk.pri .seta{color:#fff}
+.lk:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+section{padding:30px 22px 6px}
+h2{margin:0 0 16px;font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--vinho)}
+.passos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:p}
+.passos li{counter-increment:p;display:flex;gap:14px;align-items:flex-start}
+.passos li::before{content:counter(p);flex:none;width:34px;height:34px;border-radius:50%;background:var(--rosa);color:#fff;display:grid;place-items:center;font-weight:600;font-size:15px}
+.passos b{display:block;color:var(--vinho);font-weight:600}
+.passos span{font-size:14px;color:var(--mut)}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.feat div{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:14px}
+.feat b{display:block;font-size:14px;font-weight:600;color:var(--vinho);line-height:1.3}
+.feat span{display:block;margin-top:4px;font-size:12.5px;color:var(--mut);line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:8px 14px;border-radius:999px;background:var(--blush);color:var(--vinho);font-size:14px;font-weight:500}
+.quem{background:var(--blush);border-radius:24px;padding:20px;font-size:15px}
+.quem p{margin:0 0 10px}
+.quem a{font-weight:600;color:var(--rosa)}
+details{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:0 16px;margin-bottom:10px}
+summary{cursor:pointer;padding:15px 0;font-weight:600;color:var(--vinho);list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:var(--rosa);font-size:20px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 15px;font-size:14.5px;color:var(--mut)}
+.fim{text-align:center;padding:30px 22px 40px}
+.fim .lk{text-align:left}
+.rod{margin-top:22px;font-size:12.5px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="topo">
+<div class="marca"><svg width="56" height="56" viewBox="0 0 48 48" aria-hidden="true"><path d="M22 6 C23.6 18 27 21.4 39 23 C27 24.6 23.6 28 22 40 C20.4 28 17 24.6 5 23 C17 21.4 20.4 18 22 6 Z" fill="#8e5a62"/><path d="M38 4 C38.6 8.4 40 9.8 44.4 10.4 C40 11 38.6 12.4 38 16.8 C37.4 12.4 36 11 31.6 10.4 C36 9.8 37.4 8.4 38 4 Z" fill="#c9a07f"/></svg></div>
+<h1 class="nome">Hora<span>Perfeita</span></h1>
+<p class="sub">A agenda online para profissionais da beleza. Sua cliente marca e paga o sinal sozinha.</p>
+<span class="selo">Lista de espera aberta</span>
+</header>
+
+<nav class="links" aria-label="Links">
+<a class="lk pri" href="https://wa.me/5534996841164?text=Oi%2C%20Marcela!%20Quero%20saber%20da%20Hora%20Perfeita%20%F0%9F%92%95" target="_blank" rel="noopener">
+<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-9l-4.5 3.5v-3.5H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5z"/></svg></span>
+<span><b>Quero usar a Hora Perfeita</b><small>Entre na lista de espera pelo WhatsApp</small></span><span class="seta">›</span></a>
+<a class="lk" href="../" target="_blank" rel="noopener">
+<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8.5 15l2.3 2.2 4.7-4.7"/></svg></span>
+<span><b>Veja funcionando</b><small>A agenda da Marcela, do jeito que as clientes veem</small></span><span class="seta">›</span></a>
+<a class="lk" href="#como">
+<span class="ic"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path d="M22 6 C23.6 18 27 21.4 39 23 C27 24.6 23.6 28 22 40 C20.4 28 17 24.6 5 23 C17 21.4 20.4 18 22 6 Z" fill="currentColor"/></svg></span>
+<span><b>Como funciona</b><small>Três passos e sua agenda anda sozinha</small></span><span class="seta">›</span></a>
+<a class="lk" href="https://www.instagram.com/horaperfeita/" target="_blank" rel="noopener">
+<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8v.01"/></svg></span>
+<span><b>Instagram</b><small>@horaperfeita</small></span><span class="seta">›</span></a>
+</nav>
+
+<section id="como">
+<h2>Como funciona</h2>
+<ol class="passos">
+<li><div><b>Você cadastra seus serviços e horários</b><span>Valores, duração e os dias em que atende.</span></div></li>
+<li><div><b>Manda o seu link para as clientes</b><span>Na bio, no WhatsApp, onde quiser.</span></div></li>
+<li><div><b>A cliente escolhe e paga o sinal</b><span>Pix ou cartão, e o horário já fica garantido. Você recebe o aviso no celular.</span></div></li>
+</ol>
+</section>
+
+<section>
+<h2>O que vem com ela</h2>
+<div class="feat">
+<div><b>Página de agendamento</b><span>Seus serviços e horários livres num link só.</span></div>
+<div><b>Sinal na hora</b><span>Menos cliente que marca e não aparece.</span></div>
+<div><b>Aviso no celular</b><span>Quando chega agendamento e 30 min antes.</span></div>
+<div><b>Confirmação pronta</b><span>A mensagem do WhatsApp sai com um toque.</span></div>
+<div><b>Agenda do mês</b><span>Em contador ou em lista, do seu jeito.</span></div>
+<div><b>Clientes e histórico</b><span>Quem veio, quando e o que fez.</span></div>
+</div>
+</section>
+
+<section>
+<h2>Para quem é</h2>
+<div class="chips"><span>Maquiadoras</span><span>Designers de sobrancelha</span><span>Lash designers</span><span>Manicures</span><span>Cabeleireiras</span><span>Esteticistas</span><span>Barbeiros</span></div>
+</section>
+
+<section>
+<h2>Quem criou</h2>
+<div class="quem">
+<p>Oi, eu sou a Marcela! Sou maquiadora e designer de sobrancelhas em Uberlândia.</p>
+<p>Criei a Hora Perfeita para o meu estúdio. Hoje minhas clientes escolhem o horário e pagam o sinal sozinhas, pelo link. Agora quero que ela ajude você também.</p>
+<a href="https://www.instagram.com/marcela_makeup__/" target="_blank" rel="noopener">Conheça meu trabalho: @marcela_makeup__</a>
+</div>
+</section>
+
+<section>
+<h2>Dúvidas</h2>
+<details><summary>Quanto custa?</summary><p>O valor de lançamento sai em breve. Quem está na lista de espera fica sabendo primeiro.</p></details>
+<details><summary>Preciso instalar alguma coisa?</summary><p>Não. Funciona pelo navegador do celular ou do computador, e você pode colocar o ícone na tela de início.</p></details>
+<details><summary>A cliente precisa baixar app?</summary><p>Não. Ela abre o seu link, escolhe o serviço, o dia e o horário, e pronto.</p></details>
+<details><summary>Serve para quem trabalha sozinha?</summary><p>Sim! Ela foi feita justamente para a profissional que atende sozinha e quer parar de marcar tudo pelo WhatsApp.</p></details>
+</section>
+
+<div class="fim">
+<a class="lk pri" href="https://wa.me/5534996841164?text=Oi%2C%20Marcela!%20Quero%20saber%20da%20Hora%20Perfeita%20%F0%9F%92%95" target="_blank" rel="noopener">
+<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-9l-4.5 3.5v-3.5H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5z"/></svg></span>
+<span><b>Quero entrar na lista de espera</b><small>Me chama no WhatsApp</small></span><span class="seta">›</span></a>
+<p class="rod">Hora Perfeita · feita em Uberlândia</p>
+</div>
+</div>
+</body>
+</html>

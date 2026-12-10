@@ -109,7 +109,8 @@ body:has(#pagto:not([hidden])) .wafab,:has(#adm:not([hidden])) .wafab{display:no
 .sv>input{grid-area:n}.sv>select{grid-area:c;font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 10px;color:inherit}
 .sv>label:nth-of-type(1){grid-area:d}.sv>label:nth-of-type(2){grid-area:p}.sv>button{grid-area:x;font:inherit;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;color:#b23a48;min-height:44px;padding:0}
 .mini{display:flex;align-items:center;gap:6px;margin:0}.mini span{margin:0;font-size:13px}
-.wafab{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;align-items:center;gap:8px;height:56px;padding:0 18px 0 14px;border-radius:99px;background:#1fa463;color:#fff;font:600 15px Jost,sans-serif;text-decoration:none;box-shadow:0 10px 26px rgba(31,164,99,.38)}
+.wafab.esc{opacity:0;pointer-events:none}
+.wafab{transition:opacity .2s;position:fixed;right:18px;bottom:18px;z-index:40;display:flex;align-items:center;gap:8px;height:56px;padding:0 18px 0 14px;border-radius:99px;background:#1fa463;color:#fff;font:600 15px Jost,sans-serif;text-decoration:none;box-shadow:0 10px 26px rgba(31,164,99,.38)}
 .wafab svg{flex:none}.wafab:focus-visible{outline:3px solid #fff;outline-offset:2px}
 footer{padding-bottom:96px!important}
 footer .wl{color:#1f7a4d;font-weight:600}
@@ -279,6 +280,7 @@ const CATS=['Sobrancelhas','Maquiagem','Cursos'];
 const catOk=(ty,c)=>ty==='t'||(ty==='m'&&c!=='Sobrancelhas')||(ty==='s'&&c==='Sobrancelhas');
 const nowLim=()=>{const n=new Date();return{h:ymd(n),m:n.getHours()*60+n.getMinutes()+30}};
 const digits=v=>String(v||'').replace(/\D/g,'');
+const telBR=v=>{let t=digits(v);if(t.length>=12&&t.startsWith('55'))t=t.slice(2);if(t.length>=11&&t.startsWith('0'))t=t.slice(1);return t};
 const RESMIN=+((window.BJ&&BJ.reservaMin)||30);
 const busyOf=d=>((DATA.ocupado||{})[d]||[]).map(x=>String(x).split('-').map(Number)).concat((DATA.reservas||[]).filter(r=>r.data===d&&(r.status==='pago'||(r.status==='aguardando'&&+r.expira>Date.now()))).map(r=>[toMin(r.ini),toMin(r.fim)]));
 const isBusy=(d,t,du)=>{const m=toMin(t),e=m+(+du||30);return busyOf(d).some(([i,f])=>m<f&&e>i)};
@@ -319,7 +321,7 @@ function resumo(){const s=SRV[st.s],d=dOf(st.d);const dt=`${DOW[d.getDay()]}, ${
  if(WHATS)go.href='https://wa.me/'+WHATS+'?text='+encodeURIComponent(txt);else go.removeAttribute('href');
  $('#fine').textContent=!WHATS?'O número de WhatsApp ainda não foi configurado.':nome.length<2?'Digite seu nome para enviar o pedido.':!ac?'Marque que leu sobre o sinal para enviar o pedido.':'Ao tocar, o WhatsApp abre com a mensagem pronta. Envie e mande o comprovante do Pix para garantir seu horário.';
  const wa=$('#goWa');
- if(en&&payOn()){const tl=digits($('#tel').value);const ok2=nome.length>=2&&tl.length>=10&&ac;go.removeAttribute('href');go.removeAttribute('target');go.textContent=`Pagar sinal de ${brl(en)} e agendar`;go.setAttribute('aria-disabled',ok2?'false':'true');
+ if(en&&payOn()){const tl=telBR($('#tel').value);const ok2=nome.length>=2&&tl.length>=10&&ac;go.removeAttribute('href');go.removeAttribute('target');go.textContent=`Pagar sinal de ${brl(en)} e agendar`;go.setAttribute('aria-disabled',ok2?'false':'true');
   $('#fine').textContent=nome.length<2?'Digite seu nome para continuar.':tl.length<10?'Digite seu WhatsApp com DDD.':!ac?'Marque que leu sobre o sinal para continuar.':'Você vai para a página segura da InfinitePay e depois volta para cá com tudo confirmado.';
   wa.hidden=!WHATS;if(WHATS)wa.href='https://wa.me/'+WHATS+'?text='+encodeURIComponent(txt)}
  else{go.textContent='Pedir horário pelo WhatsApp';go.setAttribute('target','_blank');wa.hidden=true}}
@@ -441,12 +443,13 @@ $('#pub').onclick=async()=>{const b=$('#pub');if(!FB.db||!FB.user)return toast('
 
 /* ---- Sinal online pela InfinitePay ---- */
 const IP_API='https://api.checkout.infinitepay.io';
+try{const fab=document.querySelector('.wafab'),gb=$('#go');if(fab&&gb&&'IntersectionObserver' in window)new IntersectionObserver(es=>{fab.classList.toggle('esc',es.some(e=>e.isIntersecting))}).observe(gb)}catch(e){}
 const ipHandle=()=>String((PAY.infinite)||(window.BJ&&BJ.infinitepay)||'').replace(/^\$/,'').trim();
 const payOn=()=>!!(ipHandle()&&FB.db);
 const novoPedidoId=()=>'bj'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 async function carregarReservas(){try{const q=await FB.F.getDocs(FB.F.collection(FB.db,'reservas'));DATA.reservas=q.docs.map(d=>Object.assign({id:d.id},d.data()))}catch(e){DATA.reservas=DATA.reservas||[]}}
 async function pagarSinal(){const go=$('#go');if(go.getAttribute('aria-disabled')==='true'||go.dataset.busy==='1')return;
- const s=SRV[st.s],en=entOf(s),nome=$('#nome').value.trim(),tel=digits($('#tel').value),obs=$('#obs').value.trim();
+ const s=SRV[st.s],en=entOf(s),nome=$('#nome').value.trim(),tel=telBR($('#tel').value),obs=$('#obs').value.trim();
  const ini=st.t,fim=toHM(toMin(ini)+(+s.d||30)),slot=st.d+'_'+ini.replace(':',''),order=novoPedidoId(),agora=Date.now();
  go.dataset.busy='1';go.textContent='Reservando seu horário…';
  try{await carregarReservas();if(isBusy(st.d,ini,s.d)){go.dataset.busy='';toast('Esse horário acabou de ser reservado por outra cliente. Escolha outro, por favor.');st.t=null;render();return}
@@ -454,10 +457,12 @@ async function pagarSinal(){const go=$('#go');if(go.getAttribute('aria-disabled'
   await FB.F.setDoc(FB.F.doc(FB.db,'pedidos',order),{order,slot,data:st.d,ini,fim,servico:s.n,cat:s.c,preco:+s.p||0,sinal:en,nome:nome.slice(0,80),tel:tel.slice(0,15),obs:obs.slice(0,500),criado:agora,status:'aguardando'});
  }catch(e){go.dataset.busy='';resumo();toast(e&&e.code==='permission-denied'?'Esse horário acabou de ser reservado. Escolha outro, por favor.':'Não consegui reservar agora. Tente de novo ou fale comigo no WhatsApp.');await carregarReservas();render();return}
  go.textContent='Abrindo o pagamento…';
- try{const body={handle:ipHandle(),order_nsu:order,redirect_url:siteUrl(),items:[{description:`Sinal - ${s.n} - ${st.d.split('-').reverse().join('/')} ${ini}`.slice(0,120),price:Math.round(en*100),quantity:1}],customer:{name:nome,phone_number:'+55'+tel}};
-  const r=await fetch(IP_API+'/links',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
-  const url=j.url||j.link||j.checkout_url||j.payment_url||(j.data&&(j.data.url||j.data.link));
-  if(!r.ok||!url)throw new Error(j.message||('HTTP '+r.status));
+ try{const body={handle:ipHandle(),order_nsu:order,redirect_url:siteUrl(),items:[{description:`Sinal - ${s.n} - ${st.d.split('-').reverse().join('/')} ${ini}`.slice(0,120),price:Math.round(en*100),quantity:1}],customer:(tel.length===10||tel.length===11)?{name:nome,phone_number:'+55'+tel}:{name:nome}};
+  const criar=async b=>{const r=await fetch(IP_API+'/links',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));return{r,j,url:j.url||j.link||j.checkout_url||j.payment_url||(j.data&&(j.data.url||j.data.link))}};
+  let R=await criar(body);
+  if(!R.url){delete body.customer;R=await criar(body)}
+  const j=R.j,url=R.url;
+  if(!R.r.ok||!url)throw new Error(j.message||('HTTP '+R.r.status));
   try{localStorage.setItem('bjPedido',JSON.stringify({order,slot,servico:s.n,data:st.d,ini,fim,sinal:en,preco:+s.p||0,nome,tel,obs,criado:agora}))}catch(e){}
   location.href=url}
  catch(e){go.dataset.busy='';resumo();try{await FB.F.setDoc(FB.F.doc(FB.db,'reservas',slot),{status:'cancelado'},{mergeFields:['status']})}catch(_){}

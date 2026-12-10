@@ -109,8 +109,7 @@ body:has(#pagto:not([hidden])) .wafab,:has(#adm:not([hidden])) .wafab{display:no
 .sv>input{grid-area:n}.sv>select{grid-area:c;font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 10px;color:inherit}
 .sv>label:nth-of-type(1){grid-area:d}.sv>label:nth-of-type(2){grid-area:p}.sv>button{grid-area:x;font:inherit;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;color:#b23a48;min-height:44px;padding:0}
 .mini{display:flex;align-items:center;gap:6px;margin:0}.mini span{margin:0;font-size:13px}
-.wafab.esc{opacity:0;pointer-events:none}
-.wafab{transition:opacity .2s;position:fixed;right:18px;bottom:18px;z-index:40;display:flex;align-items:center;gap:8px;height:56px;padding:0 18px 0 14px;border-radius:99px;background:#1fa463;color:#fff;font:600 15px Jost,sans-serif;text-decoration:none;box-shadow:0 10px 26px rgba(31,164,99,.38)}
+.wafab{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;align-items:center;gap:8px;height:56px;padding:0 18px 0 14px;border-radius:99px;background:#1fa463;color:#fff;font:600 15px Jost,sans-serif;text-decoration:none;box-shadow:0 10px 26px rgba(31,164,99,.38)}
 .wafab svg{flex:none}.wafab:focus-visible{outline:3px solid #fff;outline-offset:2px}
 footer{padding-bottom:96px!important}
 footer .wl{color:#1f7a4d;font-weight:600}
@@ -443,7 +442,6 @@ $('#pub').onclick=async()=>{const b=$('#pub');if(!FB.db||!FB.user)return toast('
 
 /* ---- Sinal online pela InfinitePay ---- */
 const IP_API='https://api.checkout.infinitepay.io';
-try{const fab=document.querySelector('.wafab'),gb=$('#go');if(fab&&gb&&'IntersectionObserver' in window)new IntersectionObserver(es=>{fab.classList.toggle('esc',es.some(e=>e.isIntersecting))}).observe(gb)}catch(e){}
 const ipHandle=()=>String((PAY.infinite)||(window.BJ&&BJ.infinitepay)||'').replace(/^\$/,'').trim();
 const payOn=()=>!!(ipHandle()&&FB.db);
 const novoPedidoId=()=>'bj'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);

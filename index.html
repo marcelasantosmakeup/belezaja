@@ -449,11 +449,14 @@ const novoPedidoId=()=>'bj'+Date.now().toString(36)+Math.random().toString(36).s
 async function carregarReservas(){try{const q=await FB.F.getDocs(FB.F.collection(FB.db,'reservas'));DATA.reservas=q.docs.map(d=>Object.assign({id:d.id},d.data()))}catch(e){DATA.reservas=DATA.reservas||[]}}
 async function pagarSinal(){const go=$('#go');if(go.getAttribute('aria-disabled')==='true'||go.dataset.busy==='1')return;
  const s=SRV[st.s],en=entOf(s),nome=$('#nome').value.trim(),tel=telBR($('#tel').value),obs=$('#obs').value.trim();
- const ini=st.t,fim=toHM(toMin(ini)+(+s.d||30)),slot=st.d+'_'+ini.replace(':',''),order=novoPedidoId(),agora=Date.now();
+ const ini=st.t,fim=toHM(toMin(ini)+(+s.d||30)),slot=st.d+'_'+ini.replace(':',''),agora=Date.now();
+ let P0={};try{P0=JSON.parse(localStorage.getItem('bjPedido')||'{}')}catch(e){}
+ const reuso=!!P0.order&&P0.slot===slot&&P0.tel===tel&&P0.servico===s.n&&(+P0.criado||0)+RESMIN*60000>agora,order=reuso?P0.order:novoPedidoId();
  go.dataset.busy='1';go.textContent='Reservando seu horário…';
- try{await carregarReservas();if(isBusy(st.d,ini,s.d)){go.dataset.busy='';toast('Esse horário acabou de ser reservado por outra cliente. Escolha outro, por favor.');st.t=null;render();return}
-  await FB.F.setDoc(FB.F.doc(FB.db,'reservas',slot),{data:st.d,ini,fim,status:'aguardando',order,expira:agora+RESMIN*60000});
-  await FB.F.setDoc(FB.F.doc(FB.db,'pedidos',order),{order,slot,data:st.d,ini,fim,servico:s.n,cat:s.c,preco:+s.p||0,sinal:en,nome:nome.slice(0,80),tel:tel.slice(0,15),obs:obs.slice(0,500),criado:agora,status:'aguardando'});
+ try{await carregarReservas();const minha=(DATA.reservas||[]).find(r=>r.id===slot&&r.order===order);if(reuso)DATA.reservas=(DATA.reservas||[]).filter(r=>r.order!==order);if(isBusy(st.d,ini,s.d)){go.dataset.busy='';toast('Esse horário acabou de ser reservado por outra cliente. Escolha outro, por favor.');st.t=null;render();return}
+  if(!(minha&&minha.status==='aguardando'&&+minha.expira>agora))await FB.F.setDoc(FB.F.doc(FB.db,'reservas',slot),{data:st.d,ini,fim,status:'aguardando',order,expira:agora+RESMIN*60000});
+  if(!reuso)await FB.F.setDoc(FB.F.doc(FB.db,'pedidos',order),{order,slot,data:st.d,ini,fim,servico:s.n,cat:s.c,preco:+s.p||0,sinal:en,nome:nome.slice(0,80),tel:tel.slice(0,15),obs:obs.slice(0,500),criado:agora,status:'aguardando'});
+  try{localStorage.setItem('bjPedido',JSON.stringify({order,slot,servico:s.n,data:st.d,ini,fim,sinal:en,preco:+s.p||0,nome,tel,obs,criado:reuso?+P0.criado:agora}))}catch(e){}
  }catch(e){go.dataset.busy='';resumo();toast(e&&e.code==='permission-denied'?'Esse horário acabou de ser reservado. Escolha outro, por favor.':'Não consegui reservar agora. Tente de novo ou fale comigo no WhatsApp.');await carregarReservas();render();return}
  go.textContent='Abrindo o pagamento…';
  try{const body={handle:ipHandle(),order_nsu:order,redirect_url:siteUrl(),items:[{description:((b,t)=>(b+t).length<=120?b+t:b.slice(0,120))(`Sinal - ${s.n} - ${st.d.split('-').reverse().join('/')} ${ini}`,' · Depois de pagar, volte para a página'),price:Math.round(en*100),quantity:1}],customer:(tel.length===10||tel.length===11)?{name:nome,phone_number:'+55'+tel}:{name:nome}};
@@ -462,7 +465,6 @@ async function pagarSinal(){const go=$('#go');if(go.getAttribute('aria-disabled'
   if(!R.url){delete body.customer;R=await criar(body)}
   const j=R.j,url=R.url;
   if(!R.r.ok||!url)throw new Error(j.message||('HTTP '+R.r.status));
-  try{localStorage.setItem('bjPedido',JSON.stringify({order,slot,servico:s.n,data:st.d,ini,fim,sinal:en,preco:+s.p||0,nome,tel,obs,criado:agora}))}catch(e){}
   location.href=url}
  catch(e){go.dataset.busy='';resumo();try{await FB.F.setDoc(FB.F.doc(FB.db,'reservas',slot),{status:'cancelado'},{mergeFields:['status']})}catch(_){}
   toast('O pagamento online está indisponível agora. Você pode pedir pelo WhatsApp.');console.warn('InfinitePay',e)}}

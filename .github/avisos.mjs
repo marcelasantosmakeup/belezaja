@@ -55,6 +55,15 @@ for (const p of peds) {
   fila.push({ k, title: pago ? '🌐 Novo agendamento pela página ✓' : '🌐 Novo pedido pela página', body: `${p.nome || 'Cliente'} · ${dm(p.data)} às ${p.ini}${p.servico ? ' · ' + p.servico : ''}${pago ? ' · sinal pago' : ' · confira o sinal na InfinitePay'}` });
 }
 
+// pedido parado: 30 minutos sem confirmação
+for (const p of peds) {
+  if (p.status !== 'aguardando' && p.status !== 'verificar') continue;
+  if (agora - (+p.criado || 0) < 30 * 60000 || (p.data && p.data < hojeSP)) continue;
+  const k = 'q:' + p.id;
+  if (enviados[k]) continue;
+  fila.push({ k, title: '⏳ Pedido aguardando há 30 min', body: `${p.nome || 'Cliente'} · ${dm(p.data)} às ${p.ini} · confira na InfinitePay se o sinal entrou` });
+}
+
 let n = 0;
 for (const f of fila) {
   const payload = JSON.stringify({ title: f.title, body: f.body, tag: f.k, url: './#agenda' });

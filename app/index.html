@@ -395,9 +395,17 @@ const BKN={clientes:8,agendamentos:16};const nb=c=>BKN[c]||2;
 const bOf=(c,id)=>{let h=0;for(const ch of String(id))h=(h*31+ch.charCodeAt(0))>>>0;return h%nb(c)};
 const bRef=(c,b)=>F.doc(FD,'dados',c+'_'+b);
 const clean=o=>JSON.parse(JSON.stringify(o));
+/* aviso visível quando algo não chega à nuvem (sem internet ou erro) */
+let PEND=0,pendT=null,errT=null;
+function avisoBox(){let b=document.getElementById('pendAviso');if(!b){b=document.createElement('div');b.id='pendAviso';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:9999;border-radius:12px;padding:12px 14px;font:500 14px/1.45 Poppins,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.14);text-align:center';document.body.appendChild(b)}return b}
+function pendUi(){const b=document.getElementById('pendAviso');if(errT)return;if(!PEND){if(b)b.remove();return}const x=avisoBox();x.style.background='#fff4e5';x.style.color='#7a4b00';x.style.border='1px solid #f0c27a';x.textContent='⚠️ Ainda não foi possível salvar na nuvem. Confira a internet e não feche o app até este aviso sumir.'}
+function pendIni(){PEND++;clearTimeout(pendT);pendT=setTimeout(pendUi,8000)}
+function pendFim(){PEND=Math.max(0,PEND-1);if(!PEND){clearTimeout(pendT);pendUi()}}
+function erroSalvar(t){const x=avisoBox();x.style.background='#fdecec';x.style.color='#8a1f1f';x.style.border='1px solid #f1a9a9';x.textContent='⚠️ '+t+'. O que você acabou de fazer não foi salvo: confira e tente de novo.';clearTimeout(errT);errT=setTimeout(()=>{errT=null;const b=document.getElementById('pendAviso');if(b)b.remove();pendUi()},9000)}
+addEventListener('beforeunload',e=>{if(PEND){e.preventDefault();e.returnValue=''}});
 async function put(c,o){o=clean(o);if(!o.id)o.id=uid();o.upd=Date.now();D[c].set(o.id,o);sched();
- if(FD){try{await F.setDoc(bRef(c,bOf(c,o.id)),{i:{[o.id]:o}},{mergeFields:[new F.FieldPath('i',o.id)]})}catch(e){toast(errMsg(e))}}else saveLocal();pubSoon(c);return o}
-async function del(c,id){D[c].delete(id);sched();if(FD){try{await F.updateDoc(bRef(c,bOf(c,id)),new F.FieldPath('i',id),F.deleteField())}catch(e){toast('Não foi possível excluir')}}else saveLocal();pubSoon(c)}
+ if(FD){pendIni();try{await F.setDoc(bRef(c,bOf(c,o.id)),{i:{[o.id]:o}},{mergeFields:[new F.FieldPath('i',o.id)]})}catch(e){toast(errMsg(e));erroSalvar(errMsg(e))}finally{pendFim()}}else saveLocal();pubSoon(c);return o}
+async function del(c,id){D[c].delete(id);sched();if(FD){pendIni();try{await F.updateDoc(bRef(c,bOf(c,id)),new F.FieldPath('i',id),F.deleteField())}catch(e){toast('Não foi possível excluir');erroSalvar('Não foi possível excluir')}finally{pendFim()}}else saveLocal();pubSoon(c)}
 async function putCfg(o){CFG=Object.assign({},CFG_DEF,o);sched();if(FD){try{await F.setDoc(F.doc(FD,'dados','config'),{cfg:clean(CFG)})}catch(e){toast(errMsg(e))}}else saveLocal()}
 async function bulkPut(c,items,prog){items=items.map(o=>{o=clean(o);if(!o.id)o.id=uid();if(!o.upd)o.upd=Date.now();D[c].set(o.id,o);return o});sched();
  if(!FD){saveLocal();prog&&prog(items.length,items.length);return}
@@ -784,7 +792,7 @@ function openAppt(a0){const isNew=!a0.id,x=JSON.parse(JSON.stringify(a0));x.serv
   <h3>Pagamentos</h3><div id="aPays"></div>
   <div class="payadd"><input id="pV" type="number" step="0.01" min="0" inputmode="decimal" aria-label="Valor recebido"><select id="pF" aria-label="Forma">${FORMAS.map(f=>opt(f,f,'PIX / Transferência')).join('')}</select><input id="pD" type="date" value="${today()}" aria-label="Data do pagamento"><button type="button" id="pAdd">Lançar</button></div><a id="aRec" class="btn" target="_blank" rel="noopener" style="margin:-4px 0 14px;width:100%">🧾 Enviar recibo no WhatsApp</a></div>
   ${fld('Observações',`<textarea id="aObs" rows="2">${esc(x.obs||'')}</textarea>`)}
-  ${msgs.length?`<div class="atOnly"><h3>Enviar mensagem</h3><div class="warow"><select id="aMsg" aria-label="Mensagem pronta">${msgs.map(m=>opt(m.id,m.nome)).join('')}</select><a id="aWa" class="btn wa" target="_blank" rel="noopener">WhatsApp</a></div></div>`:''}
+  ${msgs.length?`<div class="atOnly"><h3>Enviar mensagem</h3><div class="warow"><select id="aMsg" aria-label="Mensagem pronta">${msgs.map(m=>opt(m.id,m.nome)).join('')}</select><a id="aWa" class="btn wa" target="_blank" rel="noopener">Salvar e enviar no WhatsApp</a></div></div>`:''}
   ${isNew?`<div class="repbox">${fld('Repetir',`<select id="aRep">${opt('','Não repetir')}${opt('w','Toda semana')}${opt('2w','A cada 2 semanas')}${opt('4w','A cada 4 semanas')}${opt('m','Todo mês (mesmo dia)')}</select>`)}<div id="aRepNW" hidden>${fld('Quantas vezes',`<input id="aRepN" type="number" min="2" max="52" value="8" inputmode="numeric">`)}</div></div><p class="mut" id="aRepInfo" style="font-size:13.5px;margin:-4px 0 12px" hidden></p>`
   :(x.serie?`<p class="mut" style="font-size:13.5px;margin:-2px 0 10px">↻ Este horário faz parte de uma repetição.</p><label class="chk" style="margin-bottom:10px"><input type="checkbox" id="aSerieAll"> Aplicar as mudanças também às próximas repetições</label>`:'')}
   <p class="warn" id="aWarn" hidden></p>
@@ -826,7 +834,13 @@ function openAppt(a0){const isNew=!a0.id,x=JSON.parse(JSON.stringify(a0));x.serv
    delete x.tipo;let cid=x.clienteId;if(!cid){const ex=arr('clientes').find(c=>norm(c.nome)===norm(nome)||(digits(tel).length>=8&&digits(c.tel)===digits(tel)));cid=ex?ex.id:(await put('clientes',{nome,tel})).id}
    else{const c=D.clientes.get(cid);if(c&&tel&&digits(c.tel)!==digits(tel))put('clientes',Object.assign({},c,{tel}))}
    Object.assign(x,{clienteId:cid,clienteNome:nome,tel,prof,status:g('aSt'),data,ini,fim,total:+(+g('aTot')||0).toFixed(2),obs:g('aObs').trim()});
-   const so=serieOpts(isNew);closeModal();await salvarSerie(x,so,'Agendamento salvo')}})}
+   const so=serieOpts(isNew);closeModal();await salvarSerie(x,so,'Agendamento salvo')};
+  /* o WhatsApp só abre depois que o horário for salvo (antes dava para mandar a confirmação sem salvar) */
+  const waB=q('#aWa');if(waB)waB.addEventListener('click',async e=>{const h=waB.getAttribute('href');if(!h)return;e.preventDefault();e.stopPropagation();
+   const cel=matchMedia('(max-width:820px)').matches||/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);const w=cel?null:window.open('','_blank');
+   await Promise.race([q('#aSave').onclick(),new Promise(r=>setTimeout(r,5000))]);
+   if(box.isConnected&&q('#aWarn')&&!q('#aWarn').hidden){if(w)w.close();return}
+   if(w)w.location=h;else location.href=h},true)})}
 function serieOpts(isNew){const all=document.getElementById('aSerieAll');return{r:isNew?g('aRep'):'',n:Math.min(52,Math.max(2,Math.round(+g('aRepN')||2))),applyAll:!!(all&&all.checked)}}
 function serieDatas(d0,r,n){const out=[],b=parseD(d0);for(let i=0;i<n;i++){out.push(r==='m'?ymd(new Date(b.getFullYear(),b.getMonth()+i,b.getDate())):addDays(d0,(r==='w'?7:r==='2w'?14:28)*i))}return out}
 async function salvarSerie(x,so,msg){const{r,n,applyAll}=so;

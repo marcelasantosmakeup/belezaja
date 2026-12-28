@@ -751,12 +751,19 @@ V.ajustes=()=>{const c=CFG;return`<div class="head"><div><h1>Configurações</h1
 
 /* ---------- render ---------- */
 let rq=0,lastView='';function sched(){if(!rq)rq=requestAnimationFrame(()=>{rq=0;render()})}
+/* agenda do tamanho exato da tela no celular: o topo (dias) fica sempre visível e só a grade rola */
+function fitCal(c){c=c||$('.cal');if(!c)return;if(!matchMedia('(max-width:820px)').matches){c.style.height=c.style.maxHeight=c.style.minHeight='';return}
+ const tb=$('.tabbar'),tbh=tb&&getComputedStyle(tb).display!=='none'?tb.getBoundingClientRect().height:0;
+ const top=c.getBoundingClientRect().top+scrollY,h=Math.max(260,Math.floor(innerHeight-top-tbh-12));
+ c.style.minHeight='0';c.style.maxHeight=c.style.height=h+'px';
+ const sobra=document.documentElement.scrollHeight-innerHeight;if(sobra>0){const h2=Math.max(260,h-sobra);c.style.maxHeight=c.style.height=h2+'px'}}
+addEventListener('resize',()=>fitCal());addEventListener('orientationchange',()=>setTimeout(fitCal,300));
 function render(){const ae=document.activeElement,id=ae&&ae.id&&ae.closest&&ae.closest('#main')?ae.id:'',ss=ae&&ae.selectionStart;
  const cal=$('.cal'),keep=cal&&lastView===view?[cal.scrollTop,cal.scrollLeft]:null;
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+view));
  $('#bEmp').textContent=CFG.empresa||'Agenda e gestão';
  $('#main').innerHTML=(V[view]||V.agenda)();
- const nc=$('.cal');if(nc){if(keep){nc.scrollTop=keep[0];nc.scrollLeft=keep[1]}else scrollNow()}
+ const nc=$('.cal');if(nc){fitCal(nc);if(keep){nc.scrollTop=keep[0];nc.scrollLeft=keep[1]}else scrollNow()}
  lastView=view;if(id){const el=document.getElementById(id);if(el){el.focus();try{el.setSelectionRange(ss,ss)}catch(e){}}}}
 
 /* ---------- modais ---------- */
